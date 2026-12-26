@@ -10,13 +10,15 @@ env/
 .env
 .streamlit/secrets.toml
 
-# Training data (large, re-downloadable; PhishTank/Tranco change daily)
-data/
+# Training data 
+data/*
+!data/brand_favicons.json
+!data/hosting_suffixes_cache.txt
 
 # Local scan history database
 database/
 
-# Model file: tracked by default so the app runs without retraining.
+# Model file: tracked so the app runs without retraining.
 # Uncomment the next line to keep it out of the repo instead.
 # model/*.pkl
 

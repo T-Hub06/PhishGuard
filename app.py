@@ -15,9 +15,9 @@ try:
 except ImportError:
     SHAP_AVAILABLE = False
 
-from features import extract_features, FEATURE_NAMES
-from forensics import decode_qr_image
-from risk_engine import evaluate_url
+from phishguard.features import extract_features, FEATURE_NAMES
+from phishguard.forensics import decode_qr_image
+from phishguard.risk_engine import evaluate_url
 
 st.set_page_config(
     page_title="PhishGuard — Threat Intelligence",
@@ -28,7 +28,7 @@ st.set_page_config(
 
 DB_PATH = "database/scans.db"
 MODEL_PATH = "model/phishing_model.pkl"
-SAMPLE_QR_PATH = "sample_quish.png"
+SAMPLE_QR_PATH = "assets/sample_quish.png"
 
 def init_db():
     os.makedirs("database", exist_ok=True)
@@ -297,7 +297,10 @@ def render_analysis_results(target_url, input_source="url"):
                 "dns_mx_records": res['dns'].get('mx_records', []),
                 "ssl_details": res['ssl'],
                 "typosquat_details": res['typosquatting'],
-                "redirect_hops": res['redirects'].get('redirect_count', 0)
+                "redirect_hops": res['redirects'].get('redirect_count', 0),
+                "threat_intel": res.get('threat_intel', {}),
+                "page": res.get('page', {}),
+                "hosting": res.get('hosting', {})
             })
 
 with tabs[0]:

@@ -1,15 +1,17 @@
 import argparse
 import io
+import sys
 import os
 import zipfile
-from urllib.parse import urlparse
 import joblib
 import pandas as pd
 import requests
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import GroupShuffleSplit
-from features import extract_features, FEATURE_NAMES
+from urllib.parse import urlparse
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from phishguard.features import extract_features, FEATURE_NAMES
 
 DATA_DIR = 'data'
 MAX_PER_CLASS = 20000
