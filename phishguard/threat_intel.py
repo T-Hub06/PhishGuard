@@ -1,3 +1,6 @@
+import os
+import time
+import requests
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -12,13 +15,9 @@ def _get_urlhaus_key():
         return ''
 
 URLHAUS_AUTH_KEY = _get_urlhaus_key()
-import os
-import time
-import requests
 
 URLHAUS_API = 'https://urlhaus-api.abuse.ch/v1/url/'
 USER_AGENT = 'PhishGuard/1.0 (student project; abuse.ch)'
-URLHAUS_AUTH_KEY = os.getenv('URLHAUS_AUTH_KEY', '') 
 _CACHE_TTL = 3600
 _cache = {} 
 
