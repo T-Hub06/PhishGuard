@@ -5,6 +5,7 @@
 Most detectors only inspect the URL string. PhishGuard combines a machine-learning hostname classifier with live network forensics (WHOIS, DNS, TLS, HTTP redirects), threat intelligence, HTML/form analysis, favicon fingerprinting, and JS/meta-redirect unrolling — returning a 0–100 risk score with a plain-language evidence list.
 
 ## Live Demo
+
 https://phishguard-4fsjnu4baeamfbejhm2tw7.streamlit.app/
 
 ## Key Features
@@ -104,6 +105,7 @@ phishing_urldetector/
 ├── requirements.txt
 ├── LICENSE
 └── README.md
+```
 
 ## Getting Started
 
@@ -116,31 +118,44 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate
 # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
+```
 
 ### 2. Configure threat-intel key
-Create a .env file in the project root:
 
-env
+Create a `.env` file in the project root:
+
+```env
 URLHAUS_AUTH_KEY=your_urlhaus_auth_key_here
+```
+
 Get a free Auth-Key at https://auth.abuse.ch/. (AlienVault OTX works without a key.)
 
 ### 3. Prepare training data and train the model
-Download the PhishTank CSV (online-valid.csv) and save it as data/phishtank.csv (Tranco and OpenPhish are fetched automatically by the training script):
+
+Download the PhishTank CSV (`online-valid.csv`) and save it as `data/phishtank.csv` (Tranco and OpenPhish are fetched automatically by the training script):
 
 ```bash
 python scripts/train_model.py
-This creates model/phishing_model.pkl.
+```
+
+This creates `model/phishing_model.pkl`.
 
 ### 4. Build the brand favicon database (optional but recommended)
+
 ```bash
 python scripts/build_favicon_db.py
-This generates data/brand_favicons.json. If skipped, favicon matching degrades gracefully to off.
+```
+
+This generates `data/brand_favicons.json`. If skipped, favicon matching degrades gracefully to off.
 
 ### 5. Run the Streamlit app
+
 ```bash
 python -m streamlit run app.py
+```
 
 ## Verification / Testing
+
 Run all regression suites:
 
 ```bash
@@ -151,29 +166,30 @@ python tests/check_page_analysis.py
 python tests/check_caching.py
 python tests/check_redirects.py
 python tests/check_input_resilience.py
+```
+
 Run the full pipeline benchmark:
 
 ```bash
 python tests/test_metrics.py --skip-heldout --pipeline
-Expected full-pipeline result on the curated 68-URL set: 100% accuracy / precision / recall / F1, FP=0, FN=0.
+```
+
+Expected full-pipeline result on the curated 68-URL set: **100% accuracy / precision / recall / F1, FP=0, FN=0**.
 
 ## Tech Stack
+
 Python · Streamlit · scikit-learn · SHAP · pandas · Plotly · OpenCV · BeautifulSoup4 · python-whois · dnspython · requests · python-dotenv · SQLite
 
 ## Limitations
-- **Hostname-only ML:** The baseline model cannot see paths or query strings; roughly 1 in 6 phishing hostnames are missed by ML alone and are caught by the forensic layers instead.
 
-- **Dataset bias:** Tranco covers only popular sites, so lesser-known legitimate domains may be scored more cautiously.
-
-- **Network dependency:** WHOIS, DNS, SSL, redirects, page fetches, and threat-intel lookups require internet access; rate limits or timeouts can temporarily reduce signal coverage.
-
-- **No headless browser:** Static JS redirects and meta-refreshes are unrolled, but fully JS-rendered challenge pages that require executing arbitrary client-side code are not rendered.
-
-- **"Safe" is not a guarantee:** An aged or newly registered benign-looking domain can still host malicious content.
-
-- **Heuristic scoring weights:** Tuned on the curated benchmark; treat the score as an explainable triage aid rather than a calibrated probability.
-
-- **PhishTank and Tranco change daily:** so exact ML numbers will vary between downloads.
+- **Hostname-only ML.** The baseline model cannot see paths or query strings; roughly 1 in 6 phishing hostnames are missed by ML alone and are caught by the forensic layers instead.
+- **Dataset bias.** Tranco covers only popular sites, so lesser-known legitimate domains may be scored more cautiously.
+- **Network dependency.** WHOIS, DNS, SSL, redirects, page fetches, and threat-intel lookups require internet access; rate limits or timeouts can temporarily reduce signal coverage.
+- **No headless browser.** Static JS redirects and meta-refreshes are unrolled, but fully JS-rendered challenge pages that require executing arbitrary client-side code are not rendered.
+- **"Safe" is not a guarantee.** An aged or newly registered benign-looking domain can still host malicious content.
+- **Heuristic scoring weights.** Tuned on the curated benchmark; treat the score as an explainable triage aid rather than a calibrated probability.
+- PhishTank and Tranco change daily, so exact ML numbers will vary between downloads.
 
 ## License
-MIT. See the LICENSE file.
+
+MIT. See the [LICENSE](LICENSE) file.
